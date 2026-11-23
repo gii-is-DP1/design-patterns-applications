@@ -36,6 +36,11 @@ public class ChessBoard extends BaseEntity implements Cloneable{
         return null;
     }
 
+    // Single point where the command for a move is created
+    public Command createCommandForMove(Piece piece, int fromX, int fromY, int toX, int toY) {
+        return new MovePieceCommand(piece, fromX, fromY, toX, toY);
+    }
+
     public ChessBoard clone() {
         ChessBoard board = new ChessBoard();
         board.setCreatorTurn(this.isCreatorTurn());

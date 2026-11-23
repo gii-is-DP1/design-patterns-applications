@@ -70,4 +70,11 @@ public class ChessMatchController {
         return match;
     }
 
+    @PutMapping("/{id}/undo")
+    public ChessMatch undoLastMove(@PathVariable("id") Integer matchId) {
+        ChessMatch match=getMatch(matchId);
+        matchService.undoLastMove(match);
+        return match;
+    }
+
 }

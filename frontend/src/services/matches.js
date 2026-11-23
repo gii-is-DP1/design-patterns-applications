@@ -32,3 +32,9 @@ export const movePiece = async (matchId, fromX, fromY, toX, toY) => {
     const res = await api.put(`/matches/${matchId}/move`, null, { params: { fromX, fromY, toX, toY } });
     return res.data;
 }
+
+/** Undoes the last move of the match */
+export const undoMove = async (matchId) => {
+    const res = await api.put(`/matches/${matchId}/undo`);
+    return res.data;
+}

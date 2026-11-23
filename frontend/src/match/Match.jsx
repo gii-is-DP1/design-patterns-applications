@@ -136,6 +136,16 @@ function Match() {
         executeMove(fromX, fromY, toX, toY);
     }
 
+    const undo = async () => {
+        try {
+            const match = await matchesApi.undoMove(matchId);
+            setPieces(match.board?.pieces ?? []);
+            setMovements(match.commandsHistory);
+        } catch (error) {
+            showError("Error undoing move: " + error.response.data.message);
+        }
+    }
+
     const oMousePos = (evt) => { 
 
         var canvas = document.getElementById("canvas");
@@ -207,7 +217,8 @@ function Match() {
                         <input type="number" name="toY" min={1} max={8} value={toY} onChange={(e) => {setToY(e.target.value)}} />
                     </label>
                     <div>
-                    <button onClick={mover}>Move!</button>    
+                    <button onClick={mover}>Move!</button>&nbsp;
+                    <button onClick={undo}>Undo last move</button>
                 </div>
                  
                 </div>
@@ -228,7 +239,7 @@ function Match() {
                             {movements!=null &&
                                 <ul>
                                     {movements.map((movement, index) => (
-                                        <li key={index}>{movement.piece.color} {movement.piece.type} from ({movement.fromX},{movement.fromY}) to ({movement.toX},{movement.toY})</li>
+                                        <li key={index}>{movement.description}</li>
                                     ))}
                                </ul>
                             }

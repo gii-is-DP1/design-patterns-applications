@@ -12,4 +12,9 @@ import jakarta.persistence.Inheritance;
 public abstract class Command extends BaseEntity{
     public abstract void execute();
     public abstract void undo();
+
+    // Shown in the movements history of the frontend
+    public String getDescription() {
+        return toString();
+    }
 }

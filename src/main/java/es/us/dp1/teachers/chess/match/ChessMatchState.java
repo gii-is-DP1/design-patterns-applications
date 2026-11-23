@@ -50,7 +50,7 @@ public abstract class ChessMatchState extends BaseEntity implements Cloneable {
             if (target==null || !target.getColor().equals(expectedTargetColor()))
                 throw new IllegalMoveException("You cannot move other player's pieces");
             else {
-                match.executeCommand(new MovePieceCommand(target, fromX, fromY, toX, toY));
+                match.executeCommand(match.getBoard().createCommandForMove(target, fromX, fromY, toX, toY));
                 match.changeState(nextState());
             }
         }

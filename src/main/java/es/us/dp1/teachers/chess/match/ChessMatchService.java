@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.teachers.chess.exceptions.IllegalMoveException;
 import es.us.dp1.teachers.chess.match.builder.ChessMatchBuilderDirector;
 import es.us.dp1.teachers.chess.user.User;
 import es.us.dp1.teachers.chess.user.UserService;
@@ -92,6 +93,9 @@ public class ChessMatchService {
 
     @Transactional
     public void undoLastMove(ChessMatch match) {
+        User user = userService.findCurrentUser();
+        if (!user.equals(match.getCreator()) && !user.equals(match.getOpponent()))
+            throw new IllegalMoveException("Only the players of the match can undo a move");
         match.undoLastCommand();
         save(match);
     }

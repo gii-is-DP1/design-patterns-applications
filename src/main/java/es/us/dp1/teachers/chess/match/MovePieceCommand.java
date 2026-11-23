@@ -26,6 +26,9 @@ public class MovePieceCommand extends Command {
     private int toX;
     @JsonSerialize
     private int toY;
+    // Stored because the type of the piece can change later (promotion)
+    @JsonSerialize
+    private String pieceName;
 
     public MovePieceCommand() {
         super();
@@ -37,6 +40,7 @@ public class MovePieceCommand extends Command {
         this.fromY = fromY;
         this.toX = toX;
         this.toY = toY;
+        this.pieceName = piece.color + " " + piece.type.getName();
     }
 
     @Override
@@ -53,7 +57,7 @@ public class MovePieceCommand extends Command {
 
     @Override
     public String toString() {
-        return piece.color + " " + piece.type.getName() + " from (" + fromX + ", " + fromY + ") to (" + toX + ", " + toY + ")";
+        return pieceName + " from (" + fromX + ", " + fromY + ") to (" + toX + ", " + toY + ")";
     }
 
 }
