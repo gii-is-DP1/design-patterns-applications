@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import es.us.dp1.teachers.chess.exceptions.IllegalMoveException;
 import es.us.dp1.teachers.chess.model.BaseEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -38,7 +39,21 @@ public class ChessBoard extends BaseEntity implements Cloneable{
 
     // Single point where the command for a move is created
     public Command createCommandForMove(Piece piece, int fromX, int fromY, int toX, int toY) {
-        return new MovePieceCommand(piece, fromX, fromY, toX, toY);
+        Piece destination = getPieceAt(toX, toY);
+        if (destination != null && destination.getColor() == piece.getColor())
+            throw new IllegalMoveException("You already have a piece on that square");
+
+        Command command = new MovePieceCommand(piece, fromX, fromY, toX, toY);
+        if (destination != null)
+            command = new CaptureDecorator(command, destination);
+        if (isPromotion(piece, toY))
+            command = new PromotionDecorator(command, piece, PieceType.QUEEN);
+        return command;
+    }
+
+    private boolean isPromotion(Piece piece, int toY) {
+        return piece.getType() == PieceType.PAWN
+            && toY == (piece.getColor() == PieceColor.WHITE ? 8 : 1);
     }
 
     public ChessBoard clone() {
