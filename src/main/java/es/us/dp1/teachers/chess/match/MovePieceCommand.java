@@ -1,6 +1,7 @@
 package es.us.dp1.teachers.chess.match;
 
 import org.jpatterns.gof.CommandPattern;
+import org.jpatterns.gof.CompositePattern;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
@@ -10,6 +11,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 @CommandPattern.ConcreteCommand
+@CompositePattern.Leaf
 @Entity
 @Getter
 @Setter
