@@ -38,6 +38,12 @@ public class Piece extends BaseEntity implements Cloneable{
     @Enumerated(EnumType.STRING)
     PieceColor color;
 
+    // Not persisted: it is obtained from the shared pool using type and color
+    @JsonIgnore
+    public PieceFlyweight getFlyweight() {
+        return PieceFlyweightFactory.of(type, color);
+    }
+
     public Piece clone() {
         Piece piece = new Piece();
         piece.setXPosition(this.getXPosition());

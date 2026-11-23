@@ -39,12 +39,15 @@ public class ChessBoard extends BaseEntity implements Cloneable{
 
     // Single point where the command for a move is created
     public Command createCommandForMove(Piece piece, int fromX, int fromY, int toX, int toY) {
+        if (toX < 1 || toX > 8 || toY < 1 || toY > 8)
+            throw new IllegalMoveException("The destination square is outside the board");
         if (isCastling(piece, fromX, fromY, toX, toY))
             return createCastling(piece, fromX, fromY, toX);
 
         Piece destination = getPieceAt(toX, toY);
         if (destination != null && destination.getColor() == piece.getColor())
             throw new IllegalMoveException("You already have a piece on that square");
+        piece.getFlyweight().validateMove(this, fromX, fromY, toX, toY);
 
         Command command = new MovePieceCommand(piece, fromX, fromY, toX, toY);
         if (destination != null)
