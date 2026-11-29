@@ -2,8 +2,8 @@
 
 Chess application used in the design patterns live coding sessions of the Design
 and Testing 1 course in the Software Engineering degree at the University of
-Seville. Each pattern has a starting-point branch and a solution branch (for
-example `builder`/`BuilderSolution` and `prototype`/`prototypeManualSolution`).
+Seville. Each pattern has a starting-point branch and a solution branch (see
+[Branches of the live coding sessions](#branches-of-the-live-coding-sessions)).
 
 It is built on top of the course's
 [group project seed](https://github.com/gii-is-DP1/group-project-seed): a Spring
@@ -13,6 +13,22 @@ This project was originally based on
 [Spring Petclinic](https://github.com/spring-projects/spring-petclinic), but its
 structure and functionality have been simplified and adapted for a SPA
 architecture.
+
+## Branches of the live coding sessions
+
+Check out the starting-point branch of a session to follow it, and its solution
+branch to compare your code with ours. In the structural session the branches are
+incremental: each solution starts from the previous one.
+
+| Session | Pattern | Starting point | Solution |
+| --- | --- | --- | --- |
+| 1 | Builder | `builder` | `BuilderSolution` |
+| 1 | Prototype | `prototype` | `prototypeManualSolution` |
+| 2 | Command | `command` | `commandSolution` |
+| 2 | State | `state` | `stateSolution` |
+| 3 | Decorator (capture and promotion) | `structural` | `structuralDecoratorSolution` |
+| 3 | Composite (castling) | `structuralDecoratorSolution` | `structuralCompositeSolution` |
+| 3 | Flyweight (movement rules) | `structuralCompositeSolution` | `structuralSolution` |
 
 ## Technologies and versions
 
